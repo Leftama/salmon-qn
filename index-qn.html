@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yemayá Ashabbá | Salmón Fresco de Puerto Montt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* Variables de color */
+    :root {
+      --coral-salmon: #ff7a5c;
+      --azul-oceano: #2980b9;
+      --menta-fresca: #1abc9c;
+      --gris-patagonia: #34495e;
+      --blanco-pristino: #ffffff;
+      --dorado-atardecer: #f39c12;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--gris-patagonia);
+      line-height: 1.6;
+      background-color: var(--blanco-pristino);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gris-patagonia);
+    }
+
+    /* Header */
+    header {
+      background-color: var(--azul-oceano);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--blanco-pristino);
+    }
+
+    .logo span {
+      color: var(--dorado-atardecer);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 2rem;
+    }
+
+    nav ul li a {
+      color: var(--blanco-pristino);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--dorado-atardecer);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--azul-oceano), var(--coral-salmon));
+      color: var(--blanco-pristino);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      color: var(--blanco-pristino);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      max-width: 700px;
+    }
+
+    .btn {
+      background-color: var(--coral-salmon);
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 122, 92, 0.4);
+    }
+
+    .btn:hover {
+      background-color: var(--dorado-atardecer);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.5);
+    }
+
+    /* Sección: Por qué elegirnos */
+    .features {
+      padding: 80px 5%;
+      background-color: var(--blanco-pristino);
+      text-align: center;
+    }
+
+    .features h2 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: var(--gris-patagonia);
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      width: 300px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card i {
+      font-size: 3rem;
+      color: var(--menta-fresca);
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--gris-patagonia);
+    }
+
+    /* Productos */
+    .products {
+      padding: 80px 5%;
+      background-color: #f9f9f9;
+    }
+
+    .products h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      color: var(--coral-salmon);
+    }
+
+    .product-grid {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .product {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      width: 280px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: var(--gris-patagonia);
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+    .badge {
+      background-color: var(--dorado-atardecer);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    /* Historia */
+    .story {
+      padding: 80px 5%;
+      background: linear-gradient(135deg, var(--azul-oceano), var(--menta-fresca));
+      color: white;
+      text-align: center;
+    }
+
+    .story h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .story p {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .motto {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--dorado-atardecer);
+      font-style: italic;
+      margin: 20px 0;
+    }
+
+    /* Testimonios */
+    .testimonials {
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .testimonial {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #f5f7fa;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+
+    .client {
+      font-weight: 600;
+      color: var(--azul-oceano);
+    }
+
+    /* Oferta */
+    .offer {
+      background-color: var(--dorado-atardecer);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      margin: 50px 0;
+    }
+
+    .offer h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .offer p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+    }
+
+    .btn-white {
+      background-color: white;
+      color: var(--dorado-atardecer);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--gris-patagonia);
+      color: white;
+      padding: 60px 5% 30px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-column h3 {
+      margin-bottom: 20px;
+      color: var(--blanco-pristino);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: var(--menta-fresca);
+    }
+
+    .socials a {
+      margin-right: 15px;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .newsletter input {
+      padding: 12px;
+      width: 250px;
+      border: none;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 50px;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* Iconos (usando Font Awesome) */
+    .fa {
+      display: inline-block;
+      width: 1.2em;
+      text-align: center;
+    }
+  </style>
+  <!-- Font Awesome (iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Yemayá <span>Ashabbá</span></div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#historia">Nuestra Historia</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <h1>Del mar patagónico a tu mesa</h1>
+    <p>Frescura que honra el alma del salmón</p>
+    <button class="btn">Descubre Nuestro Salmón</button>
+  </section>
+
+  <!-- Por qué elegirnos -->
+  <section class="features">
+    <h2>¿Por qué elegir nuestro salmón?</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-water"></i>
+        <h3>Agua Pura</h3>
+        <p>Criado en los fiordos de Puerto Montt, con uno de los ecosistemas marinos más limpios del mundo.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-leaf"></i>
+        <h3>Sostenible</h3>
+        <p>Prácticas responsables certificadas que respetan el equilibrio del océano.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-heart"></i>
+        <h3>Fresco y Nutritivo</h3>
+        <p>Rico en omega-3, proteínas y sabor auténtico. Cortado al momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <section class="products" id="productos">
+    <h2>Nuestros Filetes Premium</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1607690428147-230a8f141c25?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Filete Fresco">
+        <div class="product-info">
+          <h3>Filete Fresco</h3>
+          <p>Filete sin piel, listo para cocinar. Proveniente de piscicultura sostenible.</p>
+          <div class="price">$5.990 / 200g</div>
+          <button class="btn">Añadir al carrito</button>
+        </div>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Filete Ahumado">
+        <div class="product-info">
+          <h3>Filete Ahumado Artesanal</h3>
+          <p>Ahumado lentamente con madera de roble. Sabor profundo y duradero.</p>
+          <div class="price">$7.490 / 200g</div>
+          <span class="badge">Nuevo</span>
+          <button class="btn">Añadir al carrito</button>
+        </div>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1670565842300-5e421ddd7647?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Caja Gourmet">
+        <div class="product-info">
+          <h3>Caja Sorpresa Gourmet</h3>
+          <p>Una selección de salmón fresco, ahumado y recetas exclusivas. Ideal para regalo.</p>
+          <div class="price">$24.990</div>
+          <span class="badge">¡Popular!</span>
+          <button class="btn">Comprar ahora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Historia -->
+  <section class="story" id="historia">
+    <h2>Nuestra Historia</h2>
+    <p>
+      En Yemayá Ashabbá, cada filete cuenta una historia. 
+      Nacidos en las frías aguas de Puerto Montt, criamos salmón con respeto por el mar 
+      y por quienes lo habitan. Inspirados en la fuerza del océano y el cuidado ancestral 
+      de la naturaleza, entregamos un producto puro, fresco y lleno de alma.
+    </p>
+    <div class="motto">"Del mar patagónico a tu mesa: frescura que honra el alma del salmón."</div>
+  </section>
+
+  <!-- Testimonios -->
+  <section class="testimonials">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="testimonial">
+      <p>"El mejor salmón que he probado. Fresco como si recién saliera del mar. Lo cocino al grill con limón y es una delicia."</p>
+      <div class="client">— Valentina, Santiago</div>
+    </div>
+    <div class="testimonial">
+      <p>"Compro mensualmente. Calidad premium, envío refrigerado perfecto y atención impecable. Totalmente recomendable."</p>
+      <div class="client">— Carlos, Concepción</div>
+    </div>
+  </section>
+
+  <!-- Oferta Destacada -->
+  <section class="offer">
+    <h2>¡Oferta Especial!</h2>
+    <p>Obtén un 15% de descuento en tu primer pedido + envío refrigerado gratis.</p>
+    <button class="btn btn-white">¡Aprovecha ahora!</button>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacto">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>Yemayá Ashabbá</h3>
+        <p>Salmón fresco de Puerto Montt,<br>criado con sostenibilidad y pasión.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Enlaces</h3>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#historia">Nuestra Historia</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Contacto</h3>
+        <p>📧 hola@yemayaashabba.cl</p>
+        <p>📱 +56 9 1234 5678</p>
+      </div>
+      <div class="footer-column">
+        <h3>Suscríbete</h3>
+        <p>Recibe ofertas y recetas gourmet</p>
+        <div class="newsletter">
+          <input type="email" placeholder="Tu correo" />
+          <button class="btn">Enviar</button>
+        </div>
+        <div class="socials">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 Yemayá Ashabbá. Todos los derechos reservados. Puerto Montt, Chile.
+    </div>
+  </footer>
+
+</body>
+</html>
